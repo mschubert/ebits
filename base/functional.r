@@ -2,13 +2,6 @@
 #' @name functional
 NULL
 
-# This module re-creates quite a few fundamental tools from `pryr`. Why not
-# `require(pryr)` instead? The only reason is that pryr contains many more
-# utilities which have no place at all in this module. In addition, it does
-# some things subtly different.
-# Once I manage to put proper name isolation into place, this decision should
-# be revisited.
-
 #' Create a local binding for one or more names
 #'
 #' @usage let(..., .expr)

@@ -9,7 +9,7 @@ import('./lnapply', attach=TRUE)
 #' @param drop   Whether to discard list if only one object queried
 #' @return       An object or list of objects
 outer = function(..., envir=parent.env(environment()), drop=TRUE) {
-    dots = names(pryr::named_dots(...))
+    dots = names(rlang::exprs(..., .named=TRUE))
     get_fun = function(x) get(x, envir=envir, inherits=TRUE)
 
     re = lnapply(dots, get_fun)

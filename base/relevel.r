@@ -5,7 +5,7 @@
 #' @param drop  Drop unreferenced levels
 #' @return      A factor with levels exchanged and reordered
 relevel = function(.data, ..., drop=FALSE) {
-    dots = pryr::named_dots(...)
+    dots = rlang::exprs(..., .named=TRUE)
     new_name = names(dots)
     old_name = as.character(dots)
     lookup = setNames(new_name, old_name)

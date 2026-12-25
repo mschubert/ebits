@@ -1,5 +1,5 @@
 import_package("dplyr", attach=TRUE)
-.url = "http://mips.helmholtz-muenchen.de/corum/download"
+.url = "http://mips.helmholtz-muenchen.de/corum/download/releases/current"
 
 .get_cached = function(fid) {
     fname = sprintf("%s.txt.zip", fid)

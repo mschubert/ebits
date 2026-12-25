@@ -52,7 +52,9 @@ wrap_formula_indexing = function(FUN) {
                        rep=FALSE, hpc_args=NULL, result_only=FALSE)
     formals(new_FUN) = c(FUN_formals, add_formals)
     assign("FUN", FUN, envir=environment(new_FUN))
-    pryr::unenclose(new_FUN)
+    body(new_FUN) = do.call(substitute, list(body(new_FUN), environment(new_FUN)))
+    environment(new_FUN) = parent.env(environment(new_FUN))
+    new_FUN
 }
 
 if (is.null(module_name())) {

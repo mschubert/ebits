@@ -72,7 +72,8 @@ plot_pcor_net = function(pm, pval=1, fdr=1, node_text=6, edge_text=2.5, layout="
 #' @param noise  Standard deviations of noise to add to data
 #' @param show_edge_if  logical indicating how often an edge must be < fdr
 #' @return     ggplot2 object
-plot_bootstrapped_pcor = function(mat, fdr=0.3, n=100, noise=0.01, show_edge_if=round(n/10), layout="auto") {
+plot_bootstrapped_pcor = function(mat, fdr=0.3, n=100, noise=0.01, show_edge_if=round(n/10),
+                                  layout="auto", abs_med_pcor=0) {
     do_bs = function(mat) {
         mat = mat[sample(seq_len(nrow(mat)), replace=TRUE),]
         sds = apply(mat, 2, sd)
@@ -86,13 +87,15 @@ plot_bootstrapped_pcor = function(mat, fdr=0.3, n=100, noise=0.01, show_edge_if=
         summarize(pcor = median(pcor),
                   dir = as.factor(sign(median(pcor))),
                   n = n()) %>%
-        filter(n >= show_edge_if) %>%
+        filter(n >= show_edge_if,
+               abs(pcor) >= abs_med_pcor) %>%
         tidygraph::as_tbl_graph()
 
     ggraph(g, layout=layout) +
-        geom_edge_link(aes(label=n, color=dir, alpha=abs(pcor), width=n/10)) +#,
+        geom_edge_link(aes(label=n, color=dir, alpha=abs(pcor), width=n)) +
                        #angle_calc='along', size=2.5) +
-        geom_node_text(aes(label=name), size=6) +
+        geom_node_text(aes(label=name)) +
+        scale_edge_width_continuous(range=c(1,5), breaks=scales::pretty_breaks(n=2)) +
         theme_void() +
         ggtitle(sprintf("%i bootstraps, edges if fdr<%.2f in at least %i runs",
                         n, fdr, show_edge_if))
